@@ -1896,9 +1896,24 @@ select {
 }
 
 .skill-mini-tag:hover {
-  background: rgba(var(--color-primary-rgb), 0.15);
-  border-color: var(--color-primary);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+[data-theme="light"] .skill-mini-tag {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #18181b;
+}
+
+[data-theme="light"] .skill-mini-tag:hover {
+  background: #f4f4f5;
+  border-color: rgba(0, 0, 0, 0.22);
+  color: #18181b;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
 }
 
 @media (max-width: 640px) {
@@ -2131,11 +2146,24 @@ select {
 }
 
 .skill-tag:hover {
-  background: rgba(var(--color-primary-rgb), 0.12);
-  border-color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
   transform: translateY(-2px);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(var(--color-primary-rgb), 0.2);
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .skill-tag {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #18181b;
+}
+
+[data-theme="light"] .skill-tag:hover {
+  background: #f4f4f5;
+  border-color: rgba(0, 0, 0, 0.22);
+  color: #18181b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 .skill-tag-dot {
