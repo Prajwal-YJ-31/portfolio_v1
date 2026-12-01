@@ -69,7 +69,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           <ul style={{ marginBottom: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', color: 'var(--text-secondary)' }}>
             {project.highlights.map((highlight, idx) => (
               <li key={idx} style={{ position: 'relative', paddingLeft: '1.2rem' }}>
-                <span style={{ position: 'absolute', left: 0, color: 'var(--color-primary)' }}>▹</span>
+                <span style={{ position: 'absolute', left: 0, color: 'var(--text-primary)' }}>▹</span>
                 {highlight}
               </li>
             ))}

@@ -7,7 +7,7 @@ import { Project } from '@/types/portfolio';
 import { ProjectModal } from '@/components/ui/ProjectModal';
 import { useTheme } from '@/context/ThemeContext';
 
-type FolderVariant = 'cobalt' | 'light' | 'obsidian' | 'teal';
+type FolderVariant = 'ink' | 'paper' | 'charcoal' | 'stone';
 
 interface FolderStyleMeta {
   indexNum: string;
@@ -18,22 +18,22 @@ interface FolderStyleMeta {
 const FOLDER_META: Record<string, FolderStyleMeta> = {
   'ai-analytics': {
     indexNum: '01',
-    variant: 'cobalt',
+    variant: 'ink',
     tiltDir: 'left',
   },
   'cloud-devops': {
     indexNum: '02',
-    variant: 'light',
+    variant: 'paper',
     tiltDir: 'right',
   },
   'fintech-platform': {
     indexNum: '03',
-    variant: 'obsidian',
+    variant: 'charcoal',
     tiltDir: 'left',
   },
   'devtool-ide': {
     indexNum: '04',
-    variant: 'teal',
+    variant: 'stone',
     tiltDir: 'right',
   },
 };
@@ -64,7 +64,7 @@ export const Projects: React.FC = () => {
         {/* Single-Line Folder Cards Showcase */}
         <div className="folder-cards-grid" id="projects-grid">
           {portfolioData.projects.map((project, idx) => {
-            const fallbackVariants: FolderVariant[] = ['cobalt', 'light', 'obsidian', 'teal'];
+            const fallbackVariants: FolderVariant[] = ['ink', 'paper', 'charcoal', 'stone'];
             const meta = FOLDER_META[project.id] || {
               indexNum: (idx + 1).toString().padStart(2, '0'),
               variant: fallbackVariants[idx % fallbackVariants.length],
