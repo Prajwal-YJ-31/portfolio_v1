@@ -36,15 +36,15 @@ export const Contact: React.FC = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const handleCopyEmail = () => {
+  const mailSubject = encodeURIComponent("Project Inquiry / Collaboration — Let's Connect");
+  const mailBody = encodeURIComponent(
+    `Hi ${profile.name.split(' ')[0]},\n\nI came across your portfolio and would love to discuss an opportunity or project with you.\n\nBest regards,`
+  );
+  const mailtoHref = `mailto:${profile.email}?subject=${mailSubject}&body=${mailBody}`;
+
+  const handleOpenMailDraft = () => {
     playClick(580);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(profile.email)
-        .then(() => showToast('Email copied to clipboard!', 'success'))
-        .catch(() => showToast('Email: ' + profile.email, 'info'));
-    } else {
-      showToast('Email: ' + profile.email, 'info');
-    }
+    showToast('Opening your mailbox with a pre-filled draft...', 'info');
   };
 
   return (
@@ -77,16 +77,28 @@ export const Contact: React.FC = () => {
               </div>
               <div className="contact-box-details">
                 <div className="contact-box-label">Email Address</div>
-                <div className="contact-box-val">{profile.email}</div>
+                <a
+                  href={mailtoHref}
+                  onClick={handleOpenMailDraft}
+                  className="contact-box-val contact-email-link"
+                  title="Click to compose an email"
+                >
+                  {profile.email}
+                </a>
               </div>
-              <button
-                className="btn btn-sm btn-secondary"
-                onClick={handleCopyEmail}
-                title="Copy email address"
-                aria-label="Copy email"
+              <a
+                href={mailtoHref}
+                onClick={handleOpenMailDraft}
+                className="btn btn-sm btn-primary contact-mail-cta"
+                title="Open your mail app with a pre-filled draft"
+                aria-label="Send email draft"
               >
-                Copy
-              </button>
+                <span>Mail Me</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 14, height: 14 }}>
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
             </div>
 
             <div className="contact-card-box">

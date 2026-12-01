@@ -3010,7 +3010,7 @@ select {
 
 .contact-cards-row {
   display: grid;
-  grid-template-columns: 1.4fr 0.85fr 1.1fr;
+  grid-template-columns: 1.5fr 0.85fr 1.05fr;
   gap: 1.35rem;
   align-items: stretch;
 }
@@ -3065,10 +3065,33 @@ select {
 }
 
 .contact-box-val {
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.4;
+}
+
+.contact-email-link {
+  display: inline-block;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity var(--transition-fast);
+}
+
+.contact-email-link:hover {
+  color: var(--text-primary);
+  opacity: 0.75;
+}
+
+.contact-mail-cta {
+  flex-shrink: 0;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82rem;
+  border-radius: var(--radius-full);
+}
+
+.contact-mail-cta:hover svg {
+  transform: translate(2px, -2px);
 }
 
 .contact-time-row {
