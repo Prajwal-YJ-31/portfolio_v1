@@ -1,136 +1,232 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { portfolioData } from '@/data/portfolioData';
+import { useTheme } from '@/context/ThemeContext';
+
+type DisciplineKey = 'design' | 'engineering' | 'systems';
+
+interface DisciplineLens {
+  key: DisciplineKey;
+  label: string;
+  headline: string;
+  summary: string;
+  tools: string[];
+}
+
+const DISCIPLINE_LENSES: DisciplineLens[] = [
+  {
+    key: 'design',
+    label: 'Design Craft',
+    headline: 'Human-centered systems before a single line of code.',
+    summary:
+      'Translating complex user workflows into clear wireframes, scalable Figma component tokens, and responsive layouts with tactile micro-interactions.',
+    tools: ['Figma', 'Design Systems', 'Prototyping', 'Accessibility'],
+  },
+  {
+    key: 'engineering',
+    label: 'Full-Stack Code',
+    headline: 'Strict typing, fast rendering, and maintainable APIs.',
+    summary:
+      'Building reactive interfaces with Next.js and TypeScript backed by clean Node.js, Python, and PostgreSQL architectures engineered for resilience.',
+    tools: ['Next.js', 'TypeScript', 'React', 'Node.js & PostgreSQL'],
+  },
+  {
+    key: 'systems',
+    label: 'AI & Cloud',
+    headline: 'Production tooling & intelligent agent orchestration.',
+    summary:
+      'Integrating LLM workflows, containerized deployments, and automated CI/CD pipelines so products scale cleanly from prototype to production.',
+    tools: ['LLMs & LangChain', 'Docker', 'AWS & Vercel', 'FastAPI'],
+  },
+];
+
+const PRINCIPLES = [
+  {
+    num: '01',
+    title: 'Clean Code',
+    desc: 'Modular, self-documenting code with rigorous typing and architectural integrity.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+    ),
+  },
+  {
+    num: '02',
+    title: 'Performance',
+    desc: 'Fast load times, minimal bundles, and optimized database indexing & caching.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+      </svg>
+    ),
+  },
+  {
+    num: '03',
+    title: 'Modern UX',
+    desc: 'Fluid micro-interactions, responsive accessibility, and cohesive design systems.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="17" x2="12" y2="21"></line>
+      </svg>
+    ),
+  },
+  {
+    num: '04',
+    title: 'Continuous Growth',
+    desc: 'Constantly exploring cutting-edge tools, AI integrations, and cloud architectures.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M12 6v6l4 2"></path>
+      </svg>
+    ),
+  },
+];
 
 export const About: React.FC = () => {
   const { profile } = portfolioData;
+  const { playClick } = useTheme();
+  const [activeLens, setActiveLens] = useState<DisciplineKey>('design');
+
+  const currentLens =
+    DISCIPLINE_LENSES.find((l) => l.key === activeLens) || DISCIPLINE_LENSES[0];
+
+  const handleLensChange = (key: DisciplineKey) => {
+    playClick?.(500);
+    setActiveLens(key);
+  };
 
   return (
-    <section className="section" id="about">
+    <section className="section about-editorial-section" id="about">
       <div className="container">
-        <div className="section-header">
-          <div className="section-tag">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: 14, height: 14 }}>
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-            Background &amp; Philosophy
+        {/* Editorial Split Header */}
+        <div className="about-editorial-header">
+          <div className="about-header-left">
+            <span className="about-eyebrow">01 // BACKGROUND &amp; PHILOSOPHY</span>
+            <h2 className="about-display-heading">
+              Engineering with{' '}
+              <span className="about-serif-accent">Purpose &amp; Craft</span>
+            </h2>
           </div>
-          <h2 className="section-title">
-            Engineering with <span className="text-gradient">Purpose &amp; Passion</span>
-          </h2>
-          <p className="section-subtitle">
-            A glimpse into my engineering mindset, problem-solving journey, and technical principles.
-          </p>
+
+          <div className="about-header-right">
+            <p className="about-header-intro">
+              Bridging design intuition with production engineering in{' '}
+              <strong>{profile.location}</strong>—transforming complex ideas
+              into resilient, intuitive digital products.
+            </p>
+            <div className="about-status-chip">
+              <span className="pulse-dot" aria-hidden="true" />
+              <span>{profile.availability}</span>
+            </div>
+          </div>
         </div>
 
-        <div className="about-grid">
-          {/* Story & Pillars Card */}
-          <div className="glass-card about-card">
-            <p className="about-lead">
-              &ldquo;Great software balances elegant architecture behind the scenes with intuitive, delightful interactions on the glass.&rdquo;
-            </p>
-            <p>
-              I am a product designer and developer based in {profile.location}. Over the years, I&apos;ve developed a profound enthusiasm for designing user-centric interfaces and architecting robust digital products that solve tangible human challenges.
-            </p>
-            <p>
-              From user research, design systems, and wireframing in Figma to building responsive web applications and scalable full-stack platforms, I love bridging the gap between design and code.
-            </p>
+        {/* Main Bento Grid */}
+        <div className="about-bento-grid">
+          {/* Left Tile: Manifesto + Story + Interactive Discipline Lens */}
+          <div className="about-bento-card about-manifesto-tile">
+            <div className="manifesto-quote-wrap">
+              <span className="manifesto-quote-mark" aria-hidden="true">
+                &ldquo;
+              </span>
+              <blockquote className="manifesto-quote">
+                Great software balances elegant architecture behind the scenes
+                with intuitive, delightful interactions on the glass.
+              </blockquote>
+            </div>
 
-            {/* 4 Engineering Pillars */}
-            <div className="pillars-grid">
-              <div className="pillar-item">
-                <div className="pillar-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <polyline points="16 18 22 12 16 6"></polyline>
-                    <polyline points="8 6 2 12 8 18"></polyline>
-                  </svg>
-                </div>
-                <h3 className="pillar-title">Clean Code</h3>
-                <p className="pillar-desc">Modular, self-documenting code with rigorous typing and architectural integrity.</p>
+            <div className="about-bio-copy">
+              <p>
+                {profile.bioDescription}
+              </p>
+            </div>
+
+            {/* Interactive Workflow Lens Tabs */}
+            <div className="about-lens-box">
+              <div
+                className="about-lens-tabs"
+                role="tablist"
+                aria-label="Core discipline focus"
+              >
+                {DISCIPLINE_LENSES.map((lens) => (
+                  <button
+                    key={lens.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeLens === lens.key}
+                    className={`about-lens-btn ${
+                      activeLens === lens.key ? 'is-active' : ''
+                    }`}
+                    onClick={() => handleLensChange(lens.key)}
+                  >
+                    {lens.label}
+                  </button>
+                ))}
               </div>
 
-              <div className="pillar-item">
-                <div className="pillar-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
-                  </svg>
+              <div className="about-lens-body" role="tabpanel">
+                <h3 className="about-lens-headline">{currentLens.headline}</h3>
+                <p className="about-lens-summary">{currentLens.summary}</p>
+                <div className="about-lens-tools">
+                  {currentLens.tools.map((tool) => (
+                    <span key={tool} className="about-lens-pill">
+                      {tool}
+                    </span>
+                  ))}
                 </div>
-                <h3 className="pillar-title">Performance</h3>
-                <p className="pillar-desc">Fast load times, minimal bundles, and optimized database indexing &amp; caching.</p>
-              </div>
-
-              <div className="pillar-item">
-                <div className="pillar-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                  </svg>
-                </div>
-                <h3 className="pillar-title">Modern UX</h3>
-                <p className="pillar-desc">Fluid micro-interactions, responsive accessibility, and cohesive design systems.</p>
-              </div>
-
-              <div className="pillar-item">
-                <div className="pillar-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
-                    <line x1="9" y1="9" x2="9.01" y2="9"></line>
-                    <line x1="15" y1="9" x2="15.01" y2="9"></line>
-                  </svg>
-                </div>
-                <h3 className="pillar-title">Continuous Growth</h3>
-                <p className="pillar-desc">Constantly exploring cutting-edge tools, AI integrations, and cloud architectures.</p>
               </div>
             </div>
           </div>
 
-          {/* Quick Facts Card */}
-          <div className="glass-card quick-facts-card">
-            <h3 style={{ fontSize: '1.4rem', marginBottom: '0.5rem' }}>Quick Overview</h3>
-            <div className="facts-list">
-              {profile.quickFacts.map(fact => (
-                <div key={fact.label} className="fact-item">
-                  <span className="fact-label">{fact.label}</span>
-                  <span className="fact-value">{fact.value}</span>
+          {/* Right Tile: Key Stats + Editorial Dossier Specs */}
+          <div className="about-bento-card about-dossier-tile">
+            <div className="dossier-stats-grid">
+              {profile.stats.map((stat) => (
+                <div key={stat.label} className="dossier-stat-box">
+                  <div className="dossier-stat-value">
+                    {stat.number}
+                    <span className="dossier-stat-suffix">{stat.suffix}</span>
+                  </div>
+                  <div className="dossier-stat-label">{stat.label}</div>
                 </div>
               ))}
             </div>
 
-            <div style={{ marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-color)' }}>
-              <h4 style={{ fontSize: '1.1rem', marginBottom: '0.8rem' }}>Let&apos;s connect</h4>
-              <div className="social-links-list">
-                <a href={profile.github || '#'} target="_blank" rel="noopener noreferrer" className="social-link-btn" aria-label="GitHub Profile">
-                  <svg viewBox="0 0 24 24" fill="currentColor" style={{ width: 16, height: 16 }}>
-                    <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                  </svg>
-                  GitHub
-                </a>
-                <a href={profile.linkedin || '#'} target="_blank" rel="noopener noreferrer" className="social-link-btn" aria-label="LinkedIn Profile">
-                  <svg viewBox="0 0 24 24" fill="currentColor" style={{ width: 16, height: 16 }}>
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                  </svg>
-                  LinkedIn
-                </a>
-                <a href={profile.behance || '#'} target="_blank" rel="noopener noreferrer" className="social-link-btn" aria-label="Behance Profile">
-                  <svg viewBox="0 0 24 24" fill="currentColor" style={{ width: 16, height: 16 }}>
-                    <path d="M6.715 4.908c1.383 0 2.477.348 3.284 1.043.806.696 1.21 1.63 1.21 2.802 0 .696-.155 1.32-.465 1.872-.31.552-.77.994-1.38 1.327.843.348 1.488.85 1.936 1.504.448.655.672 1.458.672 2.41 0 1.353-.454 2.434-1.362 3.243-.908.809-2.162 1.213-3.762 1.213H0V4.908h6.715zM3.434 7.644v3.535h3.045c.677 0 1.189-.148 1.536-.444.347-.296.521-.734.521-1.314 0-.594-.176-1.037-.528-1.33-.352-.293-.861-.447-1.529-.447H3.434zm0 6.133v4.062h3.332c.738 0 1.306-.168 1.704-.504.398-.336.597-.838.597-1.506 0-.696-.209-1.215-.627-1.557-.418-.342-1.008-.513-1.77-.513H3.434zm13.411-4.887c1.383 0 2.502.398 3.357 1.194.855.796 1.348 1.905 1.479 3.327h-7.659c.074.883.398 1.564.972 2.043.574.479 1.306.718 2.196.718.707 0 1.312-.132 1.815-.396.503-.264.9-.661 1.191-1.191l2.434 1.28c-.53 1.018-1.288 1.813-2.274 2.385-.986.572-2.164.858-3.534.858-1.604 0-2.95-.503-4.038-1.509-1.088-1.006-1.632-2.378-1.632-4.116 0-1.688.528-3.048 1.584-4.08 1.056-1.032 2.372-1.548 3.948-1.548zm-.045 2.479c-.662 0-1.206.21-1.632.63-.426.42-.684.99-.774 1.71h4.743c-.044-.734-.286-1.309-.726-1.724-.44-.415-1.002-.622-1.686-.622zM14.61 5.922h6.143v1.657H14.61V5.922z" />
-                  </svg>
-                  Behance
-                </a>
-                <a href={profile.dribbble || '#'} target="_blank" rel="noopener noreferrer" className="social-link-btn" aria-label="Dribbble Profile">
-                  <svg viewBox="0 0 24 24" fill="currentColor" style={{ width: 16, height: 16 }}>
-                    <path fillRule="evenodd" clipRule="evenodd" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c6.626 0 12-5.373 12-12S18.626 0 12 0zm7.844 7.235c.984 1.383 1.602 3.018 1.748 4.793-1.631-.413-3.411-.532-5.188-.328-.154-.424-.319-.844-.498-1.258 1.493-.787 2.805-1.854 3.938-3.207zm-7.844-4.835c2.434 0 4.646.947 6.305 2.493-1.042 1.25-2.261 2.24-3.646 2.973-1.077-2.023-2.39-3.864-3.905-5.466h1.246zm-2.859.957c1.472 1.564 2.748 3.36 3.793 5.334-1.928.74-4.024 1.156-6.19 1.217C5.372 7.72 6.556 5.253 9.141 3.357zm-6.74 6.74c2.518-.08 4.954-.567 7.186-1.428.169.39.324.787.469 1.189-2.906 1.094-5.26 3.047-6.845 5.617C2.476 13.914 2.4 12.38 2.4 10.097zm1.889 7.426c1.378-2.316 3.447-4.093 6.046-5.112.569 1.524 1.002 3.123 1.282 4.773-3.023 1.158-5.594.757-7.328.339zm9.055 3.337c-.317-1.523-.742-3.007-1.272-4.428 1.637-.179 3.279-.06 4.78.331-1.002 1.83-2.228 3.23-3.508 4.097z" />
-                  </svg>
-                  Dribbble
-                </a>
+            <div className="dossier-specs-divider" />
+
+            <div className="dossier-specs-block">
+              <div className="dossier-specs-title">PROFILE SNAPSHOT</div>
+              <div className="dossier-specs-list">
+                {profile.quickFacts.map((fact) => (
+                  <div key={fact.label} className="dossier-spec-row">
+                    <span className="dossier-spec-key">{fact.label}</span>
+                    <span className="dossier-spec-val">{fact.value}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Bottom Row: 4 Numbered Engineering Principles */}
+        <div className="about-principles-strip">
+          {PRINCIPLES.map((item) => (
+            <div key={item.num} className="about-principle-card">
+              <div className="principle-card-top">
+                <span className="principle-num">{item.num}</span>
+                <div className="principle-icon-box">{item.icon}</div>
+              </div>
+              <h3 className="principle-card-title">{item.title}</h3>
+              <p className="principle-card-desc">{item.desc}</p>
+              <span className="principle-accent-bar" aria-hidden="true" />
+            </div>
+          ))}
         </div>
       </div>
     </section>
