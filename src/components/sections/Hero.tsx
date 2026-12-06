@@ -124,7 +124,7 @@ export const Hero: React.FC = () => {
 
           <div className="hero-meta-center">
             <a
-              href="#about"
+              href="#projects"
               className="hero-scroll-link"
               onClick={() => playClick(500)}
             >

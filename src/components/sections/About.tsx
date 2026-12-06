@@ -1,72 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { portfolioData } from '@/data/portfolioData';
-import { useTheme } from '@/context/ThemeContext';
-
-type DisciplineKey = 'design' | 'engineering' | 'systems';
-
-interface DisciplineLens {
-  key: DisciplineKey;
-  label: string;
-  headline: string;
-  summary: string;
-  tools: string[];
-}
-
-const DISCIPLINE_LENSES: DisciplineLens[] = [
-  {
-    key: 'design',
-    label: 'Design Craft',
-    headline: 'Human-centered systems before a single line of code.',
-    summary:
-      'Translating complex user workflows into clear wireframes, scalable Figma component tokens, and responsive layouts with tactile micro-interactions.',
-    tools: ['Figma', 'Design Systems', 'Prototyping', 'Accessibility'],
-  },
-  {
-    key: 'engineering',
-    label: 'Full-Stack Code',
-    headline: 'Strict typing, fast rendering, and maintainable APIs.',
-    summary:
-      'Building reactive interfaces with Next.js and TypeScript backed by clean Node.js, Python, and PostgreSQL architectures engineered for resilience.',
-    tools: ['Next.js', 'TypeScript', 'React', 'Node.js & PostgreSQL'],
-  },
-  {
-    key: 'systems',
-    label: 'AI & Cloud',
-    headline: 'Production tooling & intelligent agent orchestration.',
-    summary:
-      'Integrating LLM workflows, containerized deployments, and automated CI/CD pipelines so products scale cleanly from prototype to production.',
-    tools: ['LLMs & LangChain', 'Docker', 'AWS & Vercel', 'FastAPI'],
-  },
-];
 
 const PRINCIPLES = [
   {
     num: '01',
-    title: 'Clean Code',
-    desc: 'Modular, self-documenting code with rigorous typing and architectural integrity.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <polyline points="16 18 22 12 16 6"></polyline>
-        <polyline points="8 6 2 12 8 18"></polyline>
-      </svg>
-    ),
-  },
-  {
-    num: '02',
-    title: 'Performance',
-    desc: 'Fast load times, minimal bundles, and optimized database indexing & caching.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
-      </svg>
-    ),
-  },
-  {
-    num: '03',
-    title: 'Modern UX',
-    desc: 'Fluid micro-interactions, responsive accessibility, and cohesive design systems.',
+    title: 'Design to Production',
+    desc: 'Bridging Figma wireframes and design systems directly into responsive Next.js, React, and TypeScript builds.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -76,13 +17,35 @@ const PRINCIPLES = [
     ),
   },
   {
-    num: '04',
-    title: 'Continuous Growth',
-    desc: 'Constantly exploring cutting-edge tools, AI integrations, and cloud architectures.',
+    num: '02',
+    title: 'Client-First Freelancing',
+    desc: 'Shaped by independent freelance work—translating small-business goals into tailored, reliable web products.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="M12 6v6l4 2"></path>
+        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+      </svg>
+    ),
+  },
+  {
+    num: '03',
+    title: 'Production Pipelines',
+    desc: 'Engineering full-stack applications and collaborating on codebase workflows at Brikup Tech.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+    ),
+  },
+  {
+    num: '04',
+    title: 'CS Foundations & AI',
+    desc: 'Grounded in B.E. Computer Science & Engineering from Sambhram Institute, expanding into cloud and AI workflows.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
       </svg>
     ),
   },
@@ -90,16 +53,6 @@ const PRINCIPLES = [
 
 export const About: React.FC = () => {
   const { profile } = portfolioData;
-  const { playClick } = useTheme();
-  const [activeLens, setActiveLens] = useState<DisciplineKey>('design');
-
-  const currentLens =
-    DISCIPLINE_LENSES.find((l) => l.key === activeLens) || DISCIPLINE_LENSES[0];
-
-  const handleLensChange = (key: DisciplineKey) => {
-    playClick?.(500);
-    setActiveLens(key);
-  };
 
   return (
     <section className="section about-editorial-section" id="about">
@@ -107,7 +60,7 @@ export const About: React.FC = () => {
         {/* Editorial Split Header */}
         <div className="about-editorial-header">
           <div className="about-header-left">
-            <span className="about-eyebrow">01 // BACKGROUND &amp; PHILOSOPHY</span>
+            <span className="about-eyebrow">BACKGROUND &amp; PHILOSOPHY</span>
             <h2 className="about-display-heading">
               Engineering with{' '}
               <span className="about-serif-accent">Purpose &amp; Craft</span>
@@ -129,7 +82,7 @@ export const About: React.FC = () => {
 
         {/* Main Bento Grid */}
         <div className="about-bento-grid">
-          {/* Left Tile: Manifesto + Story + Interactive Discipline Lens */}
+          {/* Left Tile: Manifesto + Bio */}
           <div className="about-bento-card about-manifesto-tile">
             <div className="manifesto-quote-wrap">
               <span className="manifesto-quote-mark" aria-hidden="true">
@@ -146,60 +99,10 @@ export const About: React.FC = () => {
                 {profile.bioDescription}
               </p>
             </div>
-
-            {/* Interactive Workflow Lens Tabs */}
-            <div className="about-lens-box">
-              <div
-                className="about-lens-tabs"
-                role="tablist"
-                aria-label="Core discipline focus"
-              >
-                {DISCIPLINE_LENSES.map((lens) => (
-                  <button
-                    key={lens.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeLens === lens.key}
-                    className={`about-lens-btn ${
-                      activeLens === lens.key ? 'is-active' : ''
-                    }`}
-                    onClick={() => handleLensChange(lens.key)}
-                  >
-                    {lens.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="about-lens-body" role="tabpanel">
-                <h3 className="about-lens-headline">{currentLens.headline}</h3>
-                <p className="about-lens-summary">{currentLens.summary}</p>
-                <div className="about-lens-tools">
-                  {currentLens.tools.map((tool) => (
-                    <span key={tool} className="about-lens-pill">
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
 
-          {/* Right Tile: Key Stats + Editorial Dossier Specs */}
+          {/* Right Tile: Profile Snapshot */}
           <div className="about-bento-card about-dossier-tile">
-            <div className="dossier-stats-grid">
-              {profile.stats.map((stat) => (
-                <div key={stat.label} className="dossier-stat-box">
-                  <div className="dossier-stat-value">
-                    {stat.number}
-                    <span className="dossier-stat-suffix">{stat.suffix}</span>
-                  </div>
-                  <div className="dossier-stat-label">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="dossier-specs-divider" />
-
             <div className="dossier-specs-block">
               <div className="dossier-specs-title">PROFILE SNAPSHOT</div>
               <div className="dossier-specs-list">

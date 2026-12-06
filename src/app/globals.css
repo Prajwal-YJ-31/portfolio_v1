@@ -1617,12 +1617,12 @@ select {
   box-shadow: var(--shadow-lg);
 }
 
-/* Tile A: Manifesto & Interactive Lens */
+/* Tile A: Manifesto & Bio */
 .about-manifesto-tile {
   grid-column: span 7;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1.5rem;
 }
 
@@ -1652,6 +1652,12 @@ select {
   margin: 0;
 }
 
+.about-bio-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
 .about-bio-copy p {
   font-family: var(--font-body);
   font-size: 0.98rem;
@@ -1660,148 +1666,12 @@ select {
   margin: 0;
 }
 
-/* Workflow Lens Switcher Box */
-.about-lens-box {
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.about-lens-tabs {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  padding: 0.25rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-full);
-  align-self: flex-start;
-}
-
-.about-lens-btn {
-  padding: 0.4rem 0.95rem;
-  border-radius: var(--radius-full);
-  border: none;
-  background: transparent;
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.about-lens-btn:hover {
-  color: var(--text-primary);
-}
-
-.about-lens-btn.is-active {
-  background: var(--color-primary);
-  color: var(--text-inverse);
-  box-shadow: var(--shadow-sm);
-}
-
-.about-lens-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.about-lens-headline {
-  font-family: var(--font-heading);
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.about-lens-summary {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-.about-lens-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.25rem;
-}
-
-.about-lens-pill {
-  font-family: var(--font-code);
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-sm);
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
-}
-
-/* Tile B: Stats + Snapshot Dossier */
+/* Tile B: Profile Snapshot Dossier */
 .about-dossier-tile {
   grid-column: span 5;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.dossier-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
-}
-
-.dossier-stat-box {
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 1.05rem 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
-}
-
-.dossier-stat-box:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-color-hover);
-}
-
-.dossier-stat-value {
-  font-family: var(--font-heading);
-  font-size: 1.75rem;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--text-primary);
-  letter-spacing: -0.03em;
-}
-
-.dossier-stat-suffix {
-  font-size: 1.15rem;
-  color: var(--text-secondary);
-  margin-left: 1px;
-}
-
-.dossier-stat-label {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
-.dossier-specs-divider {
-  height: 1px;
-  background: var(--border-color);
-  width: 100%;
+  justify-content: center;
 }
 
 .dossier-specs-block {
