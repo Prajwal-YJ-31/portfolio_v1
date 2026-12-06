@@ -44,32 +44,61 @@ export const portfolioData: {
     {
       category: 'Code & Programming',
       icon: 'code',
-      tags: ['TypeScript', 'JavaScript', 'Python', 'C++', 'SQL', 'HTML5/CSS3']
+      tags: [
+        'HTML',
+        'CSS',
+        'JavaScript',
+        'Python',
+        'SQL',
+        'REST API',
+        'Full-Stack Fundamentals'
+      ]
     },
     {
       category: 'Product & UI/UX Designer',
       icon: 'design',
-      tags: ['Figma', 'Design Systems', 'Wireframing', 'Prototyping', 'User Research']
+      tags: [
+        'Design Thinking',
+        'Wireframing',
+        'Prototyping',
+        'Information Architecture',
+        'User Flow',
+        'Competitive Analysis',
+        'Usability Testing',
+        'Design Systems',
+        'Interaction Design',
+        'Product Design',
+        'UI Fundamentals',
+        'User Empathy',
+        'Discovery',
+        'Figma',
+        'FigJam',
+        'Miro',
+        'Stitch (Google)',
+        'Claude',
+        'Gemini',
+        'ChatGPT'
+      ]
     },
     {
       category: 'Development',
       icon: 'code',
-      tags: ['React.js', 'Next.js', 'Node.js', 'Express', 'Tailwind CSS', 'Redux']
+      tags: ['React.js', 'FastAPI', 'Next.js', 'Django']
     },
     {
       category: 'Cloud & DevOps',
       icon: 'cloud',
-      tags: ['Docker', 'Kubernetes', 'CI/CD Pipelines', 'AWS', 'Git & GitHub Actions']
+      tags: ['Git & GitHub', 'AWS', 'Vercel', 'Railways']
     },
     {
       category: 'AI & Tools',
       icon: 'server',
-      tags: ['LLMs & Prompt Engineering', 'LangChain', 'FastAPI', 'VS Code', 'Postman']
+      tags: ['Claude', 'Gemini', 'ChatGPT', 'RAG', 'LLMs & Prompt Engineering', 'LangChain', 'VS Code', 'Postman']
     },
     {
       category: 'Project Mgmt & Systems',
       icon: 'database',
-      tags: ['Agile / Scrum', 'PostgreSQL', 'Redis', 'System Architecture', 'REST APIs']
+      tags: ['Jira', 'Scrum', 'Agile Methodology', 'Product Requirement Document (PRD)']
     }
   ],
 

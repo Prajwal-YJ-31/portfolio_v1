@@ -25,8 +25,16 @@ const SKILL_BOXES: SkillBox[] = [
     left: '11.8%',
     width: '27%',
     height: '20%',
-    description: 'Foundational programming languages and algorithmic problem solving with strict typing and clean design patterns.',
-    tags: ['TypeScript', 'JavaScript', 'Python', 'C++', 'SQL', 'HTML5 & CSS3']
+    description: 'Core web languages, Python scripting, relational SQL queries, REST APIs, and full-stack engineering fundamentals.',
+    tags: [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'Python',
+      'SQL',
+      'REST API',
+      'Full-Stack Fundamentals'
+    ]
   },
   {
     id: 'design',
@@ -36,8 +44,29 @@ const SKILL_BOXES: SkillBox[] = [
     left: '39.8%',
     width: '27%',
     height: '20%',
-    description: 'User-centric product design, high-fidelity Figma prototypes, scalable design systems, and intuitive micro-interactions.',
-    tags: ['Figma', 'Design Systems', 'Wireframing', 'Prototyping', 'User Research', 'Information Architecture']
+    description: 'User-centered product discovery, empathetic design thinking, scalable design systems, and AI-assisted interactive prototyping.',
+    tags: [
+      'Design Thinking',
+      'Wireframing',
+      'Prototyping',
+      'Information Architecture',
+      'User Flow',
+      'Competitive Analysis',
+      'Usability Testing',
+      'Design Systems',
+      'Interaction Design',
+      'Product Design',
+      'UI Fundamentals',
+      'User Empathy',
+      'Discovery',
+      'Figma',
+      'FigJam',
+      'Miro',
+      'Stitch (Google)',
+      'Claude',
+      'Gemini',
+      'ChatGPT'
+    ]
   },
   {
     id: 'ai',
@@ -47,8 +76,8 @@ const SKILL_BOXES: SkillBox[] = [
     left: '67.4%',
     width: '26%',
     height: '20%',
-    description: 'Generative AI integrations, LLM orchestration with LangChain, prompt engineering, and modern developer productivity toolchains.',
-    tags: ['LLMs & Prompt Engineering', 'LangChain', 'FastAPI', 'VS Code', 'Postman', 'Git & GitHub']
+    description: 'Generative AI integrations, RAG pipelines, LLM orchestration with LangChain, prompt engineering, and modern developer productivity toolchains.',
+    tags: ['Claude', 'Gemini', 'ChatGPT', 'RAG', 'LLMs & Prompt Engineering', 'LangChain', 'VS Code', 'Postman', 'Git & GitHub']
   },
   {
     id: 'dev',
@@ -58,8 +87,8 @@ const SKILL_BOXES: SkillBox[] = [
     left: '11.8%',
     width: '27%',
     height: '20%',
-    description: 'Modern full-stack web engineering, reactive UI development, component architecture, state management, and RESTful APIs.',
-    tags: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'Tailwind CSS', 'Redux Toolkit']
+    description: 'Modern full-stack web engineering and backend API development using React.js, Next.js, FastAPI, and Django.',
+    tags: ['React.js', 'FastAPI', 'Next.js', 'Django']
   },
   {
     id: 'cloud',
@@ -69,8 +98,8 @@ const SKILL_BOXES: SkillBox[] = [
     left: '39.8%',
     width: '27%',
     height: '20%',
-    description: 'Containerization, cloud infrastructure deployment, automated CI/CD pipelines, and distributed system monitoring.',
-    tags: ['Docker', 'Kubernetes', 'CI/CD Pipelines', 'AWS', 'GitHub Actions', 'Vercel']
+    description: 'Version control, cloud infrastructure, and production web deployment workflows across Git & GitHub, AWS, Vercel, and Railways.',
+    tags: ['Git & GitHub', 'AWS', 'Vercel', 'Railways']
   },
   {
     id: 'pm',
@@ -80,8 +109,8 @@ const SKILL_BOXES: SkillBox[] = [
     left: '67.4%',
     width: '26%',
     height: '20%',
-    description: 'System architecture planning, high-performance database indexing, agile sprints, and cross-functional team delivery.',
-    tags: ['Agile / Scrum', 'PostgreSQL', 'Redis', 'System Architecture', 'Prisma ORM', 'REST APIs']
+    description: 'Cross-functional product planning, sprint execution with Jira and Scrum, agile workflows, and structured PRD documentation.',
+    tags: ['Jira', 'Scrum', 'Agile Methodology', 'Product Requirement Document (PRD)']
   }
 ];
 

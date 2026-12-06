@@ -1987,7 +1987,8 @@ select {
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 36px);
-  max-width: 440px;
+  max-width: 490px;
+  max-height: calc(100% - 32px);
   background: rgba(20, 20, 24, 0.96);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
@@ -1995,7 +1996,7 @@ select {
   border-radius: var(--radius-md);
   box-shadow: 0 20px 44px -8px rgba(0, 0, 0, 0.75);
   z-index: 30;
-  overflow: hidden;
+  overflow-y: auto;
   animation: floatWindowIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
