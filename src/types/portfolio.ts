@@ -6,7 +6,9 @@ export interface Profile {
   email: string;
   github: string;
   linkedin: string;
-  twitter: string;
+  behance: string;
+  dribbble: string;
+  twitter?: string;
   bioLead: string;
   bioDescription: string;
   typingRoles: string[];
@@ -27,7 +29,7 @@ export interface QuickFact {
 
 export interface SkillCategory {
   category: string;
-  icon: 'code' | 'server' | 'database' | 'cloud';
+  icon: 'code' | 'server' | 'database' | 'cloud' | 'design';
   tags: string[];
 }
 
@@ -46,6 +48,7 @@ export interface Project {
   technologies: string[];
   liveUrl: string;
   githubUrl: string;
+  caseStudyUrl?: string;
 }
 
 export interface TimelineItem {

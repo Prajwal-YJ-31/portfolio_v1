@@ -14,7 +14,7 @@ export const Navbar: React.FC = () => {
       setScrolled(window.scrollY > 40);
 
       // Section scroll spy
-      const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'contact'];
+      const sections = ['hero', 'projects', 'skills', 'experience', 'about', 'contact'];
       const scrollPosition = window.scrollY + 140;
 
       for (const sectionId of sections) {
@@ -51,10 +51,10 @@ export const Navbar: React.FC = () => {
         <nav className={`nav-menu ${mobileOpen ? 'open' : ''}`} id="nav-menu">
           {[
             { id: 'hero', label: 'Home' },
-            { id: 'about', label: 'About' },
-            { id: 'skills', label: 'Skills' },
             { id: 'projects', label: 'Projects' },
+            { id: 'skills', label: 'Skills' },
             { id: 'experience', label: 'Experience' },
+            { id: 'about', label: 'About' },
             { id: 'contact', label: 'Contact' },
           ].map(item => (
             <a
